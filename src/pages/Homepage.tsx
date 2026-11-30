@@ -1,9 +1,9 @@
-function App() {
+function Homepage() {
   return (
     <>
-      Hello
+      Homepage
     </>
   )
 }
 
-export default App
+export default Homepage
