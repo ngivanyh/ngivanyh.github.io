@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+body {
+    @apply text-xl
+}
+
+@theme {
+    --color-dark: oklch(20.5% 0 none);
+}
