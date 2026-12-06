@@ -1,31 +1,61 @@
-import { useContext } from "react"
 import { SquareArrowUpRightExit as OutgoingLink } from "lucide-react"
 import type { BaseComponentProps, BaseIconProps } from "../types"
 
-import { AppContext } from "./AppContext"
-import themeClasses from "../styles"
+import useThemeClasses, { rem } from "../styles"
+import { NavLink } from "react-router"
 
-interface BaseLinkProps extends BaseComponentProps {}
+type BaseLinkProps = BaseComponentProps
 
-interface LinkProps extends BaseLinkProps, Omit<BaseIconProps, "Icon"> {
-  showOutgoing: boolean,
+interface LinkProps extends BaseLinkProps, Omit<Omit<BaseIconProps, "Icon">, "size"> {
+  to: string
+  showOutgoing?: boolean,
 }
 
-type IconLinkProps = Omit<BaseLinkProps, "children"> & BaseIconProps
-
-export default function Link({ className, children, showOutgoing = false, iconProps } : LinkProps) {
-  return <a className={className}>{children} {showOutgoing ? <OutgoingLink {...iconProps} /> : null}</a>
+interface IconLinkProps extends Omit<BaseLinkProps, "children">, Omit<BaseIconProps, "size"> {
+  to?: string
+  isOutgoing?: boolean
 }
 
-export function IconLink({ className, color, Icon, iconProps }: IconLinkProps) {
-  if (!color) {
-    const { theme } = useContext(AppContext)
-    color = themeClasses.color[theme]
-  }
+export default function Link({
+  className,
+  children,
+  to,
+  showOutgoing = false,
+  iconSize = 0.45,
+  color = "blue-600",
+  iconProps
+}: LinkProps) {
+  const iconSizeCSS = `calc(${iconSize} * var(--spacing) * ${rem})`
+  return (
+    <a href={to} className={className}>
+      {children}
+      {showOutgoing ? <OutgoingLink size={iconSizeCSS} color={color} {...iconProps} /> : null}
+    </a>
+  )
+}
+
+export function IconLink({
+  className,
+  color,
+  to,
+  isOutgoing = true,
+  Icon,
+  iconSize = 0.45,
+  iconProps
+}: IconLinkProps) {
+  const { themeColor } = useThemeClasses()
+  color = !color ? themeColor : color
+  const iconSizeCSS = `calc(${iconSize} * var(--spacing) * ${rem})`
 
   return (
-    <a className={className}>
-      <Icon color={color} {...iconProps} />
-    </a>
+    isOutgoing ? (
+      <a href={to} className={className}>
+        <Icon size={iconSizeCSS} color={color} {...iconProps} />
+      </a>
+    ) : (
+      <NavLink to={to}>
+        <Icon size={iconSizeCSS} color={color} {...iconProps} />
+      </NavLink>
+    )
   )
 }

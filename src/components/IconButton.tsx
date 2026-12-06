@@ -1,30 +1,35 @@
-import { useContext } from "react"
-
-import themeClasses, { inlineFlexCenter } from "../styles"
+import useThemeClasses, { inlineFlexCenter, rem } from "../styles"
 import type { BaseComponentProps, BaseIconProps } from "../types"
-import { AppContext } from "./AppContext"
 
 interface IconButtonProps extends Omit<BaseComponentProps, "children">, BaseIconProps {
-  size?: number,
-  onClick: React.MouseEventHandler<HTMLButtonElement>,
+  onClick?: React.MouseEventHandler<HTMLButtonElement>,
   ariaLabel?: string
 }
 
-export default function IconButton({ Icon, color, size = 10, className, onClick, iconProps, ariaLabel }: IconButtonProps) {
-  const sizeClass = `w-${size} h-${size}`
+export default function IconButton({
+  Icon,
+  color,
+  iconSize = 0.45,
+  size = 10,
+  className,
+  onClick,
+  iconProps,
+  ariaLabel
+}: IconButtonProps) {
+  const { themeColor } = useThemeClasses()
+  const sizeCSS = `calc(${size} * var(--spacing))`;
+  const iconSizeCSS = `calc(${iconSize} * var(--spacing) * ${rem})`
 
-  if (!color) {
-    const { theme } = useContext(AppContext)
-    color = themeClasses.color[theme]
-  }
+  color = !color ? themeColor : color
 
   return (
     <button
       onClick={onClick}
-      className={`${sizeClass} ${inlineFlexCenter} ${className}`}
+      style={{ width: sizeCSS, height: sizeCSS }}
+      className={`${inlineFlexCenter} ${className}`}
       aria-label={ariaLabel}
     >
-      <Icon color={color} {...iconProps} />
+      <Icon size={iconSizeCSS} color={color} {...iconProps} />
     </button>
   )
 }

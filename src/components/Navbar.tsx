@@ -11,7 +11,7 @@ import {
 import type { Pages } from "../types"
 import IconButton from "./IconButton"
 import { AppContext } from "./AppContext"
-import themeClasses, { inlineFlexCenter, flexCenter } from "../styles"
+import useThemeClasses, { inlineFlexCenter, flexCenter } from "../styles"
 import type { LucideIcon } from "lucide-react"
 import Avatar from "./Avatar"
 
@@ -45,12 +45,11 @@ const orientations: UISettings = {
 }
 
 export default function Navbar({ pages }: { pages: Pages }) {
+  const { themeBgColor, themeHoverColor, themeTextColor } = useThemeClasses()
   const { theme, setTheme, navbarOrientation, setNavbarOrientation } = useContext(AppContext)
 
-  const iconButtonStyle = `rounded-sm ${themeClasses.hover[theme]}`
-
   return (
-    <div className={`sticky z-50 top-0 ${flexCenter} ${themeClasses.bg[theme]}`}>
+    <div className={`sticky z-50 top-0 ${flexCenter} ${themeBgColor}`}>
       <div className="h-12.5 p-4 w-screen lg:w-3/4 flex items-center justify-between">
         <nav className="flex items-center gap-2">
           {pages.map(page => (
@@ -59,7 +58,7 @@ export default function Navbar({ pages }: { pages: Pages }) {
                 <Avatar imagePath="/src/assets/ngivanyh.png" />
               ) : (
                 <button className={
-                  `h-10 px-2 rounded-sm ${themeClasses.text[theme]} ${inlineFlexCenter} ${themeClasses.hover[theme]}`
+                  `h-10 px-2 rounded-sm ${themeTextColor} ${inlineFlexCenter} ${themeHoverColor}`
                 }>
                   {page.name}
                 </button>
@@ -73,13 +72,13 @@ export default function Navbar({ pages }: { pages: Pages }) {
             Icon={themes[theme].icon}
             onClick={setTheme.cycle}
             ariaLabel={themes[theme].label}
-            className={iconButtonStyle}
+            className={`rounded-sm ${themeHoverColor}`}
           />
           <IconButton
             Icon={orientations[navbarOrientation].icon}
             onClick={setNavbarOrientation.cycle}
             ariaLabel={orientations[navbarOrientation].label}
-            className={iconButtonStyle}
+            className={`rounded-sm ${themeHoverColor}`}
           />
         </div>
       </div>

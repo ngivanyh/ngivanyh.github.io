@@ -1,16 +1,13 @@
-import { useContext} from "react"
-
-import themeClasses, { flexCenter } from "../styles"
-import { AppContext } from "./AppContext"
+import useThemeClasses, { flexCenter } from "../styles"
 import type { BaseComponentProps } from "../types"
 
 type BaseContentProps = BaseComponentProps
 
-export default function BaseContent({ className, children } : BaseContentProps) {
-  const { theme } = useContext(AppContext)
+export default function BaseContent({ className, children }: BaseContentProps) {
+  const { themeBgColor } = useThemeClasses()
 
   return (
-    <main className={`${flexCenter} ${themeClasses.bg[theme]}`}>
+    <main className={`${flexCenter} ${themeBgColor}`}>
       <div className={`h-[calc(100dvh-3.125rem)] w-full lg:w-3/4 ${className}`}>{children}</div>
     </main>
   )

@@ -19,6 +19,8 @@ export interface BaseComponentProps {
 }
 export interface BaseIconProps {
   Icon: LucideIcon,
+  iconSize?: number,
+  size?: number,
   color?: string,
   iconProps?: LucideProps
 }
