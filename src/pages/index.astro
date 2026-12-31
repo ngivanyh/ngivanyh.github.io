@@ -1,0 +1,19 @@
+---
+import Layout from "../Layout.astro"
+import Avatar from "../components/Avatar"
+import Link from "../components/Link"
+import { flexCenter } from "../styles"
+import avatar from "../assets/ngivanyh.png"
+---
+
+<Layout contentClass={flexCenter}>
+  <div class="flex items-center gap-4">
+    <Avatar size={30} imagePath={avatar.src} />
+    <div class="lg:w-200">
+      Hello! My name is Ivan. I am a programmer who's still learning the ropes of DSA, web development, and more.
+      I put my code on my <Link to="https://github.com/ngivanyh">Github</Link>, unsurprisingly, the source code of this
+      webpage is also on Github. Besides that, I also have an interest in reading, mostly fantasy, but I try to branch out
+      every once in a while. That's all from me now, thanks for reading this short introduction of myself.
+    </div>
+  </div>
+</Layout>

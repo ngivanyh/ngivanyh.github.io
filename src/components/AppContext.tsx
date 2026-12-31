@@ -1,50 +1,49 @@
-import { useState, createContext, type ReactNode, useEffect } from "react"
-import type { Theme, NavbarOrientation } from "../types"
+import { StrictMode, createContext } from "react"
+import type { Theme, NavbarOrientation, Pages } from "../types"
 
-import { themeClasses } from "../styles"
+import { themeNames } from "../styles"
+import usePageSetting from "./usePageSetting"
+import Navbar from "./Navbar"
 
-export const AppContext = createContext(undefined)
-
-function App({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-  const [navbarOrientation, setNavbarOrientation] = useState<NavbarOrientation>("top")
-
-  const themes = ["dark", "light"] as const
-  const cycleTheme = () => {
-    setTheme(themes[(themes.indexOf(theme) + 1) % themes.length])
-  }
-
-  const orientations = ["top", "bottom"] as const
-  const cycleOrientation = () => {
-    setNavbarOrientation(orientations[(orientations.indexOf(navbarOrientation) + 1) % orientations.length])
-  }
-
-  useEffect(() => {
-    const body = document.body;
-
-    for (const bgClass of Object.values(themeClasses.bg)) {
-      body.classList.remove(bgClass);
-    }
-
-    body.classList.add(themeClasses.bg[theme]);
-  }, [theme]);
-
-  return (
-    <AppContext.Provider value={{
-      theme: theme,
-      setTheme: {
-        cycle: cycleTheme,
-        set: setTheme
-      },
-      navbarOrientation: navbarOrientation,
-      setNavbarOrientation: {
-        cycle: cycleOrientation,
-        set: setNavbarOrientation
-      }
-    }}>
-      {children}
-    </AppContext.Provider>
-  )
+interface AppContextValue {
+  theme: Theme,
+  setTheme: { cycle: () => void, set: (theme: Theme) => void },
+  navbarOrientation: NavbarOrientation,
+  setNavbarOrientation: { cycle: () => void, set: (orientation: NavbarOrientation) => void }
 }
 
-export default App
+export const AppContext = createContext<AppContextValue>(undefined!)
+
+const orientations = ["top", "bottom"] as const
+
+const next = <T,>(list: readonly T[], current: T) => list[(list.indexOf(current) + 1) % list.length]
+
+interface AppProps {
+  pages: Pages,
+  currentPath: string
+}
+
+export default function App({ pages, currentPath }: AppProps) {
+  const [themeValue, setTheme] = usePageSetting("theme")
+  const [navBarOrientation, setNavbarOrientation] = usePageSetting("navbar")
+  const theme = themeValue as Theme
+
+  return (
+    <StrictMode>
+      <AppContext.Provider value={{
+        theme: theme,
+        setTheme: {
+          cycle: () => setTheme(next(themeNames, theme)),
+          set: setTheme
+        },
+        navbarOrientation: navBarOrientation as NavbarOrientation,
+        setNavbarOrientation: {
+          cycle: () => setNavbarOrientation(next(orientations, navBarOrientation as NavbarOrientation)),
+          set: setNavbarOrientation
+        }
+      }}>
+        <Navbar pages={pages} currentPath={currentPath} />
+      </AppContext.Provider>
+    </StrictMode>
+  )
+}

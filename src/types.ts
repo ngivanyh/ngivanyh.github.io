@@ -4,13 +4,12 @@ import type { LucideIcon, LucideProps } from "lucide-react"
 
 export interface Page {
   name: string,
-  route: string,
-  component: ReactNode
+  route: string
 }
 
 export type Pages = Page[]
 
-export type Theme = "dark" | "light"
+export type Theme = string
 export type NavbarOrientation = "top" | "bottom"
 
 export interface BaseComponentProps {

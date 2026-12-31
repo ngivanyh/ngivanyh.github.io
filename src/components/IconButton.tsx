@@ -1,4 +1,4 @@
-import useThemeClasses, { inlineFlexCenter, rem } from "../styles"
+import { inlineFlexCenter, rem } from "../styles"
 import type { BaseComponentProps, BaseIconProps } from "../types"
 
 interface IconButtonProps extends Omit<BaseComponentProps, "children">, BaseIconProps {
@@ -8,7 +8,7 @@ interface IconButtonProps extends Omit<BaseComponentProps, "children">, BaseIcon
 
 export default function IconButton({
   Icon,
-  color,
+  color = "currentColor",
   iconSize = 0.45,
   size = 10,
   className,
@@ -16,11 +16,8 @@ export default function IconButton({
   iconProps,
   ariaLabel
 }: IconButtonProps) {
-  const { themeColor } = useThemeClasses()
   const sizeCSS = `calc(${size} * var(--spacing))`;
   const iconSizeCSS = `calc(${iconSize} * var(--spacing) * ${rem})`
-
-  color = !color ? themeColor : color
 
   return (
     <button

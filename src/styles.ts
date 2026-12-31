@@ -1,43 +1,19 @@
-import { useContext } from "react"
+import { Moon, Sun, type LucideIcon } from "lucide-react"
 
-import { AppContext } from "./components/AppContext"
-
-interface ThemesClass {
-  dark: string,
-  light: string,
+interface ThemeOption {
+  name: string,
+  icon: LucideIcon,
+  label: string
 }
 
-export const themeClasses: Record<string, ThemesClass> = {
-  bg: {
-    dark: "bg-neutral-900",
-    light: "bg-white"
-  },
-  color: {
-    dark: "white",
-    light: "black"
-  },
-  text: {
-    dark: "text-white",
-    light: "text-black"
-  },
-  hover: {
-    dark: "hover:bg-gray-700",
-    light: "hover:bg-gray-200"
-  }
-}
-
-export default function useThemeClasses() {
-  const { theme } = useContext(AppContext)
-
-  return {
-    themeBgColor: themeClasses.bg[theme],
-    themeColor: themeClasses.color[theme],
-    themeTextColor: themeClasses.text[theme],
-    themeHoverColor: themeClasses.hover[theme]
-  }
-}
+export const themes: ThemeOption[] = [
+  { name: "light", icon: Sun, label: "Toggle light mode" },
+  { name: "dark", icon: Moon, label: "Toggle dark mode" }
+]
+export const themeNames = themes.map(theme => theme.name)
 
 export const flexCenter = "flex items-center justify-center"
 export const inlineFlexCenter = "inline-flex items-center justify-center"
 
-export const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
+// Document may not exist while at build time
+export const rem = typeof document === "undefined" ? 16 : parseFloat(getComputedStyle(document.documentElement).fontSize)

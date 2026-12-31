@@ -1,5 +1,26 @@
 @import "tailwindcss";
 
+/* Colors for each theme. Names and icons are in styles.ts */
+:root,
+[data-theme="light"] {
+    --bg: var(--color-white);
+    --fg: var(--color-black);
+    --hover: var(--color-gray-200);
+}
+
+[data-theme="dark"] {
+    --bg: var(--color-neutral-900);
+    --fg: var(--color-white);
+    --hover: var(--color-gray-700);
+}
+
+/* Provides bg-bg, text-fg, hover:bg-hover, etc. */
+@theme inline {
+    --color-bg: var(--bg);
+    --color-fg: var(--fg);
+    --color-hover: var(--hover);
+}
+
 body {
-    @apply text-xl
+    @apply text-xl bg-bg text-fg flex flex-col min-h-dvh
 }

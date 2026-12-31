@@ -1,8 +1,7 @@
 import { SquareArrowUpRightExit as OutgoingLink } from "lucide-react"
 import type { BaseComponentProps, BaseIconProps } from "../types"
 
-import useThemeClasses, { rem } from "../styles"
-import { NavLink } from "react-router"
+import { rem } from "../styles"
 
 type BaseLinkProps = BaseComponentProps
 
@@ -36,15 +35,13 @@ export default function Link({
 
 export function IconLink({
   className,
-  color,
+  color = "currentColor",
   to,
   isOutgoing = true,
   Icon,
   iconSize = 0.45,
   iconProps
 }: IconLinkProps) {
-  const { themeColor } = useThemeClasses()
-  color = !color ? themeColor : color
   const iconSizeCSS = `calc(${iconSize} * var(--spacing) * ${rem})`
 
   return (
@@ -53,9 +50,9 @@ export function IconLink({
         <Icon size={iconSizeCSS} color={color} {...iconProps} />
       </a>
     ) : (
-      <NavLink to={to}>
+      <a href={to}>
         <Icon size={iconSizeCSS} color={color} {...iconProps} />
-      </NavLink>
+      </a>
     )
   )
 }
